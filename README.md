@@ -18,7 +18,7 @@ Useful for both **students** (learning Azure from scratch) and **trainers** (run
 | Exam sandbox | https://go.microsoft.com/fwlink/?linkid=2226877 |
 | Course content (start here) | [course-content/README.md](course-content/README.md) |
 | Capstone project | [project/README.md](project/README.md) |
-| **Sample exams (AZ-900 + AZ-104, 85 MCQs)** | **[sample_exam/README.md](sample_exam/README.md)** |
+| **Sample exams (AZ-900 + AZ-104, 85 MCQs)** | **[docs/README.md](docs/README.md)** |
 | GenAI for Azure engineers | [genai/README.md](genai/README.md) |
 
 ---
@@ -87,7 +87,8 @@ training-azure/
 ├── README.md                 ← you are here
 ├── course-content/           ← 19 modules + exam prep
 ├── project/                  ← capstone (end-to-end 3-tier app on Azure, with reference solution)
-├── sample_exam/              ← AZ-900 (30) + AZ-104 (55) MCQs with answers
+├── docs/                     ← interactive exam simulator (GitHub Pages source) — AZ-900 + AZ-104
+├── documentation/            ← official MS study guide PDFs (renamed from docs/ to free that name for GH Pages)
 └── genai/                    ← GenAI concepts and Azure-specific AI tooling
 ```
 

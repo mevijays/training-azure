@@ -104,7 +104,7 @@ Two exams, one prep guide. Most students take AZ-900 first (fundamentals), then 
 
 ## Practice resources
 
-- 🎯 **This repo's sample exams**: [AZ-900 (30 Q)](../sample_exam/az-900-exam.md) and [AZ-104 (55 Q)](../sample_exam/az-104-exam.md)
+- 🎯 **This repo's sample exams**: [AZ-900 (30 Q)](../docs/az-900-exam.md) and [AZ-104 (55 Q)](../docs/az-104-exam.md)
 - Official Microsoft Learn paths: https://learn.microsoft.com/training/courses/
 - Microsoft Practice Assessment AZ-900 (free): https://learn.microsoft.com/credentials/certifications/azure-fundamentals/practice/assessment
 - Microsoft Practice Assessment AZ-104 (free): https://learn.microsoft.com/credentials/certifications/azure-administrator/practice/assessment

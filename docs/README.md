@@ -13,23 +13,26 @@ Both formats contain the **same 85 questions** (30 AZ-900 + 55 AZ-104).
 
 ## 🚀 Deploy the interactive simulator on GitHub Pages
 
-The `sample_exam/` folder is a self-contained static site. The landing page lets the user pick AZ-900 or AZ-104.
+The `docs/` folder is a self-contained static site. The landing page lets the user pick AZ-900 or AZ-104.
 
 ### Option A: GitHub Pages from the repo (recommended)
+
+GitHub Pages supports only two source folders: **root** (`/`) or **`/docs`**. This site uses **`/docs`**.
 
 1. Push the repo to GitHub.
 2. In the repo, go to **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**.
-4. Set **Branch** = `main`, **Folder** = `/` (root). Save.
+4. Set **Branch** = `main`, **Folder** = `/docs`. Save.
 5. After ~30 seconds, your exams will be live at:
    ```
-   https://<your-user>.github.io/<repo-name>/sample_exam/
+   https://<your-user>.github.io/<repo-name>/
    ```
+   (The `/docs` folder becomes the site root — no `/docs/` suffix in the URL.)
 
 ### Option B: Run locally
 
 ```bash
-cd sample_exam/
+cd docs/
 python3 -m http.server 8080
 # then open http://localhost:8080/
 ```
@@ -54,7 +57,7 @@ Fully responsive.
 ## Files
 
 ```
-sample_exam/
+docs/
 ├── index.html              ← entry point (open this)
 ├── manifest.json           ← lists the two exams shown on the landing
 ├── questions-az900.json    ← 30 AZ-900 questions
