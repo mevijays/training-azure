@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "env": { "value": "dev" },
+    "baseName": { "value": "blueleaf" },
+    "location": { "value": "eastus" },
+    "dbAdminPassword": {
+      "reference": {
+        "keyVault": { "id": "/subscriptions/REPLACE/resourceGroups/rg-shared/providers/Microsoft.KeyVault/vaults/REPLACE" },
+        "secretName": "db-bootstrap-password"
+      }
+    },
+    "tags": {
+      "value": {
+        "project": "blueleaf",
+        "env": "dev",
+        "owner": "platform-team",
+        "managed_by": "bicep",
+        "cost_center": "1042"
+      }
+    }
+  }
+}

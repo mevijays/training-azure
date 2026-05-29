@@ -1,0 +1,16 @@
+{
+  "name": "blueleaf-web",
+  "version": "1.0.0",
+  "description": "BlueLeaf Bookstore — web frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"(no tests yet — add jest)\" && exit 0"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

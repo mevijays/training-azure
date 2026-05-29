@@ -1,0 +1,111 @@
+# BlueLeaf Bookstore — CI/CD via GitHub Actions with OIDC.
+#
+# One-time setup:
+# 1. Create an Entra app + federated credential for this repo:
+#    APP=$(az ad app create --display-name "blueleaf-gha" --query appId -o tsv)
+#    az ad sp create --id $APP
+#    az role assignment create --assignee $APP --role Contributor \
+#      --scope /subscriptions/<sub-id>
+#    az ad app federated-credential create --id $APP --parameters '{
+#      "name":"main","issuer":"https://token.actions.githubusercontent.com",
+#      "subject":"repo:<your-org>/<your-repo>:ref:refs/heads/main",
+#      "audiences":["api://AzureADTokenExchange"]
+#    }'
+# 2. Set GitHub repo secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  RG_DEV: rg-blueleaf-dev
+  LOCATION: eastus
+
+jobs:
+  whatif:
+    name: Bicep what-if (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Show what-if
+        run: |
+          az group create -n ${{ env.RG_DEV }} -l ${{ env.LOCATION }}
+          az deployment group what-if \
+            -g ${{ env.RG_DEV }} \
+            -f project/capstone/infra/main.bicep \
+            -p @project/capstone/infra/dev.parameters.json
+
+  deploy-dev:
+    name: Deploy to dev
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy infra
+        run: |
+          az group create -n ${{ env.RG_DEV }} -l ${{ env.LOCATION }}
+          az deployment group create \
+            -g ${{ env.RG_DEV }} \
+            -f project/capstone/infra/main.bicep \
+            -p @project/capstone/infra/dev.parameters.json
+
+      - name: Deploy web app code
+        run: |
+          cd project/capstone/apps/web
+          zip -r ../../../../web.zip .
+          WEB_NAME=$(az webapp list -g ${{ env.RG_DEV }} \
+            --query "[?starts_with(name,'web-blueleaf-dev')].name | [0]" -o tsv)
+          az webapp deploy -g ${{ env.RG_DEV }} -n "$WEB_NAME" \
+            --src-path ../../../../web.zip --type zip
+
+      - name: Deploy api app code
+        run: |
+          cd project/capstone/apps/api
+          zip -r ../../../../api.zip .
+          API_NAME=$(az webapp list -g ${{ env.RG_DEV }} \
+            --query "[?starts_with(name,'api-blueleaf-dev')].name | [0]" -o tsv)
+          az webapp deploy -g ${{ env.RG_DEV }} -n "$API_NAME" \
+            --src-path ../../../../api.zip --type zip
+
+  deploy-prod:
+    name: Deploy to prod
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: prod   # add manual approval in the environment settings
+    env:
+      RG_PROD: rg-blueleaf-prod
+      LOC_PROD: westeurope
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy infra (prod)
+        run: |
+          az group create -n ${{ env.RG_PROD }} -l ${{ env.LOC_PROD }}
+          az deployment group create \
+            -g ${{ env.RG_PROD }} \
+            -f project/capstone/infra/main.bicep \
+            -p @project/capstone/infra/prod.parameters.json
