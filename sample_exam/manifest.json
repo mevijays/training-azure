@@ -1,0 +1,21 @@
+{
+  "title": "Azure Certification Practice Exams",
+  "subtitle": "Pick a certification to begin. Each exam is independent — try one or both.",
+  "disclaimer": "Original questions modeled on the latest 2026 skills outline. Not taken from any live Microsoft exam. For official practice, also use the free Microsoft Practice Assessments on Microsoft Learn.",
+  "exams": [
+    {
+      "name": "AZ-900 — Azure Fundamentals",
+      "description": "30 questions across cloud concepts, Azure architecture & services (including Jan 2026 AI additions: OpenAI / AI Foundry / Copilot / Responsible AI), and management & governance.",
+      "file": "questions-az900.json",
+      "questions": 30,
+      "passingScore": 70
+    },
+    {
+      "name": "AZ-104 — Azure Administrator",
+      "description": "55 questions across identity & governance, storage, compute, networking, and monitor & maintain. Heavy on practical admin scenarios.",
+      "file": "questions-az104.json",
+      "questions": 55,
+      "passingScore": 70
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "title": "AZ-900 — Azure Fundamentals Practice Exam",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "Q1",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "Which statement best describes the cloud consumption-based pricing model?",
+      "options": [
+        { "id": "A", "text": "You pay a flat monthly subscription fee regardless of usage" },
+        { "id": "B", "text": "You pay only for what you actually use, billed by the second or hour" },
+        { "id": "C", "text": "You commit to 3-year reserved capacity" },
+        { "id": "D", "text": "You buy hardware up front and depreciate it" }
+      ],
+      "correct": ["B"],
+      "explanation": "Consumption-based (a.k.a. pay-as-you-go) means usage drives the bill. Reservations are a discount mechanism on top of consumption."
+    },
+    {
+      "id": "Q2",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "Which is an example of CapEx?",
+      "options": [
+        { "id": "A", "text": "Paying the monthly Azure bill for a VM running in West Europe" },
+        { "id": "B", "text": "Buying physical servers and putting them in your own data center" },
+        { "id": "C", "text": "Renting an Azure App Service plan for a year" },
+        { "id": "D", "text": "Paying per data transfer GB out of Azure" }
+      ],
+      "correct": ["B"],
+      "explanation": "CapEx = upfront capital purchase you depreciate. A, C, D are operational expenses (OpEx)."
+    },
+    {
+      "id": "Q3",
+      "domain": "Cloud concepts",
+      "type": "multi",
+      "stem": "Which are characteristics of the cloud? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Scalability" },
+        { "id": "B", "text": "Elasticity" },
+        { "id": "C", "text": "High availability" },
+        { "id": "D", "text": "Lower physical security than on-prem" }
+      ],
+      "correct": ["A", "B", "C"],
+      "explanation": "Cloud is generally MORE physically secure than most on-prem data centers; major providers invest heavily in physical security."
+    },
+    {
+      "id": "Q4",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "Match the service model to the example: an organization runs Outlook for email.",
+      "options": [
+        { "id": "A", "text": "IaaS" },
+        { "id": "B", "text": "PaaS" },
+        { "id": "C", "text": "SaaS" },
+        { "id": "D", "text": "FaaS" }
+      ],
+      "correct": ["C"],
+      "explanation": "Outlook (Microsoft 365) is finished software the customer just uses — SaaS."
+    },
+    {
+      "id": "Q5",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "An organization wants to manage the OS but not the hardware. Which model fits?",
+      "options": [
+        { "id": "A", "text": "IaaS" },
+        { "id": "B", "text": "PaaS" },
+        { "id": "C", "text": "SaaS" },
+        { "id": "D", "text": "On-premises" }
+      ],
+      "correct": ["A"],
+      "explanation": "IaaS = customer manages OS + runtime + app; cloud manages the underlying hypervisor and hardware. Azure VMs are IaaS."
+    },
+    {
+      "id": "Q6",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "Which cloud deployment model uses both on-premises and cloud resources, connected together?",
+      "options": [
+        { "id": "A", "text": "Public" },
+        { "id": "B", "text": "Private" },
+        { "id": "C", "text": "Hybrid" },
+        { "id": "D", "text": "Multi-cloud" }
+      ],
+      "correct": ["C"],
+      "explanation": "Hybrid = mix of on-prem and cloud, connected. Multi-cloud means using more than one cloud provider."
+    },
+    {
+      "id": "Q7",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "In the shared responsibility model, which item is ALWAYS the customer's responsibility, regardless of IaaS/PaaS/SaaS?",
+      "options": [
+        { "id": "A", "text": "Patching the host OS" },
+        { "id": "B", "text": "Physical data-center security" },
+        { "id": "C", "text": "Identity and access management of users" },
+        { "id": "D", "text": "Hypervisor maintenance" }
+      ],
+      "correct": ["C"],
+      "explanation": "Identities and the data they access remain customer responsibility in every cloud service model."
+    },
+    {
+      "id": "Q8",
+      "domain": "Cloud concepts",
+      "type": "truefalse",
+      "stem": "Reliability and elasticity are the same thing.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["False"],
+      "explanation": "Reliability = stays up despite failures. Elasticity = automatically scales up AND down based on demand."
+    },
+    {
+      "id": "Q9",
+      "domain": "Cloud concepts",
+      "type": "single",
+      "stem": "Which is a primary benefit of cloud scalability?",
+      "options": [
+        { "id": "A", "text": "Hardware lasts longer" },
+        { "id": "B", "text": "You can handle traffic spikes without manual capacity planning weeks ahead" },
+        { "id": "C", "text": "Lower latency to all users globally" },
+        { "id": "D", "text": "Less compliance work" }
+      ],
+      "correct": ["B"],
+      "explanation": "Scalability allows you to scale up (and down) capacity to match demand, often automatically."
+    },
+    {
+      "id": "Q10",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "Which is the smallest physical-isolation deployment unit you can target in Azure?",
+      "options": [
+        { "id": "A", "text": "Region" },
+        { "id": "B", "text": "Availability Zone" },
+        { "id": "C", "text": "Region pair" },
+        { "id": "D", "text": "Geography" }
+      ],
+      "correct": ["B"],
+      "explanation": "Availability Zones are physically separate data centers within a region. They give the strongest in-region isolation."
+    },
+    {
+      "id": "Q11",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "Region pairs are used for what?",
+      "options": [
+        { "id": "A", "text": "Network peering" },
+        { "id": "B", "text": "Failover and paired-region disaster recovery" },
+        { "id": "C", "text": "Tenant federation" },
+        { "id": "D", "text": "Billing aggregation" }
+      ],
+      "correct": ["B"],
+      "explanation": "Microsoft pairs regions for replicating GRS storage and other DR scenarios. Updates also roll one region at a time across a pair."
+    },
+    {
+      "id": "Q12",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "The correct hierarchy of Azure organization is:",
+      "options": [
+        { "id": "A", "text": "Subscription → Management Group → Tenant → Resource Group" },
+        { "id": "B", "text": "Tenant → Management Group → Subscription → Resource Group → Resource" },
+        { "id": "C", "text": "Resource → Resource Group → Tenant → Subscription" },
+        { "id": "D", "text": "Tenant → Subscription → Management Group → Resource Group" }
+      ],
+      "correct": ["B"],
+      "explanation": "Tenant (Entra ID) at the top, then optional Management Group hierarchy, then Subscription, then Resource Group, then Resource."
+    },
+    {
+      "id": "Q13",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "Which Azure compute service is best for an event-driven, short-lived workload with pay-per-execution billing?",
+      "options": [
+        { "id": "A", "text": "Virtual Machines" },
+        { "id": "B", "text": "App Service" },
+        { "id": "C", "text": "Azure Functions" },
+        { "id": "D", "text": "AKS" }
+      ],
+      "correct": ["C"],
+      "explanation": "Azure Functions on the Consumption plan is event-driven and per-execution priced."
+    },
+    {
+      "id": "Q14",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "Which Azure service is a managed Kubernetes control plane?",
+      "options": [
+        { "id": "A", "text": "Azure Container Instances" },
+        { "id": "B", "text": "Azure Container Apps" },
+        { "id": "C", "text": "AKS (Azure Kubernetes Service)" },
+        { "id": "D", "text": "App Service" }
+      ],
+      "correct": ["C"],
+      "explanation": "AKS is full managed Kubernetes. Container Apps abstracts K8s away. ACI runs single containers without orchestration."
+    },
+    {
+      "id": "Q15",
+      "domain": "Architecture & services",
+      "type": "multi",
+      "stem": "Which are Azure storage services inside a single storage account? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Blob" },
+        { "id": "B", "text": "File" },
+        { "id": "C", "text": "SQL Database" },
+        { "id": "D", "text": "Queue" }
+      ],
+      "correct": ["A", "B", "D"],
+      "explanation": "Blob, File, Queue, Table all live inside a storage account. SQL Database is a separate PaaS service."
+    },
+    {
+      "id": "Q16",
+      "domain": "Architecture & services",
+      "type": "single",
+      "stem": "Which service is Microsoft's identity provider for Azure?",
+      "options": [
+        { "id": "A", "text": "Active Directory Domain Services" },
+        { "id": "B", "text": "Microsoft Entra ID (formerly Azure AD)" },
+        { "id": "C", "text": "ADFS" },
+        { "id": "D", "text": "Defender for Identity" }
+      ],
+      "correct": ["B"],
+      "explanation": "Entra ID is the cloud directory + identity provider. AD DS is the on-prem Windows directory service."
+    },
+    {
+      "id": "Q17",
+      "domain": "AI services (2026)",
+      "type": "single",
+      "stem": "Which Azure service provides managed access to OpenAI's GPT models?",
+      "options": [
+        { "id": "A", "text": "Azure AI Search" },
+        { "id": "B", "text": "Azure OpenAI Service" },
+        { "id": "C", "text": "Azure Machine Learning" },
+        { "id": "D", "text": "Cognitive Services Computer Vision" }
+      ],
+      "correct": ["B"],
+      "explanation": "Azure OpenAI Service hosts OpenAI models (GPT, DALL-E, Whisper) in Azure regions with enterprise data, network, and compliance controls."
+    },
+    {
+      "id": "Q18",
+      "domain": "AI services (2026)",
+      "type": "single",
+      "stem": "Azure AI Foundry replaces which earlier-branded offering?",
+      "options": [
+        { "id": "A", "text": "Azure Machine Learning Studio Classic" },
+        { "id": "B", "text": "Azure AI Studio" },
+        { "id": "C", "text": "Cognitive Services" },
+        { "id": "D", "text": "Azure DevOps" }
+      ],
+      "correct": ["B"],
+      "explanation": "Azure AI Foundry is the new unified name for what was previously called Azure AI Studio — the platform for building and deploying GenAI applications."
+    },
+    {
+      "id": "Q19",
+      "domain": "Responsible AI (2026)",
+      "type": "single",
+      "stem": "Which is NOT one of Microsoft's six Responsible AI principles?",
+      "options": [
+        { "id": "A", "text": "Fairness" },
+        { "id": "B", "text": "Reliability & safety" },
+        { "id": "C", "text": "Cost optimization" },
+        { "id": "D", "text": "Inclusiveness" }
+      ],
+      "correct": ["C"],
+      "explanation": "The six are: Fairness, Reliability & safety, Privacy & security, Inclusiveness, Transparency, Accountability."
+    },
+    {
+      "id": "Q20",
+      "domain": "Copilot (2026)",
+      "type": "single",
+      "stem": "Which Microsoft Copilot product helps software engineers in their IDE?",
+      "options": [
+        { "id": "A", "text": "Copilot in Microsoft 365" },
+        { "id": "B", "text": "GitHub Copilot" },
+        { "id": "C", "text": "Copilot for Security" },
+        { "id": "D", "text": "Copilot in Power Platform" }
+      ],
+      "correct": ["B"],
+      "explanation": "GitHub Copilot is the developer copilot — IDE plugins for VS Code, JetBrains, Vim, plus PR review on github.com."
+    },
+    {
+      "id": "Q21",
+      "domain": "Architecture & services",
+      "type": "truefalse",
+      "stem": "A Resource Group can contain resources from multiple regions.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["True"],
+      "explanation": "The Resource Group itself has a location (metadata only). Resources inside can be in any region."
+    },
+    {
+      "id": "Q22",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Which tool lets you compare on-premises spending to equivalent Azure spending?",
+      "options": [
+        { "id": "A", "text": "Pricing Calculator" },
+        { "id": "B", "text": "TCO Calculator" },
+        { "id": "C", "text": "Cost Management + Billing" },
+        { "id": "D", "text": "Azure Advisor" }
+      ],
+      "correct": ["B"],
+      "explanation": "TCO Calculator = on-prem vs cloud comparison. Pricing Calculator = estimate cost of specific Azure resources."
+    },
+    {
+      "id": "Q23",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Which option provides the biggest discount in exchange for a 1- or 3-year commitment?",
+      "options": [
+        { "id": "A", "text": "Pay-as-you-go" },
+        { "id": "B", "text": "Spot VMs" },
+        { "id": "C", "text": "Reservations / Savings Plans" },
+        { "id": "D", "text": "Free tier" }
+      ],
+      "correct": ["C"],
+      "explanation": "Reservations give 30-60% off in exchange for committing to 1 or 3 years. Spot is also deeply discounted but can be evicted anytime."
+    },
+    {
+      "id": "Q24",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Spot VMs are best suited for:",
+      "options": [
+        { "id": "A", "text": "Production databases" },
+        { "id": "B", "text": "Real-time trading systems" },
+        { "id": "C", "text": "Fault-tolerant, interruption-tolerant batch jobs" },
+        { "id": "D", "text": "Domain controllers" }
+      ],
+      "correct": ["C"],
+      "explanation": "Spot VMs can be evicted by Azure at any time. Use them for workloads that tolerate interruption."
+    },
+    {
+      "id": "Q25",
+      "domain": "Management & governance",
+      "type": "multi",
+      "stem": "Which Azure tools help with governance? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Azure Policy" },
+        { "id": "B", "text": "Azure Locks" },
+        { "id": "C", "text": "Azure Bicep" },
+        { "id": "D", "text": "Microsoft Entra ID (RBAC)" }
+      ],
+      "correct": ["A", "B", "D"],
+      "explanation": "Policy enforces what can exist. Locks prevent accidental modify/delete. RBAC controls who can do what. Bicep is an IaC language."
+    },
+    {
+      "id": "Q26",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Which lock type prevents resource modification but allows reads?",
+      "options": [
+        { "id": "A", "text": "CanNotDelete" },
+        { "id": "B", "text": "ReadOnly" },
+        { "id": "C", "text": "WriteOnly" },
+        { "id": "D", "text": "NoAccess" }
+      ],
+      "correct": ["B"],
+      "explanation": "ReadOnly blocks both modify and delete. CanNotDelete blocks only delete. No WriteOnly or NoAccess lock types exist."
+    },
+    {
+      "id": "Q27",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Your composite SLA depends on what you stack. Two services each at 99.9% give a composite of approximately:",
+      "options": [
+        { "id": "A", "text": "99.99%" },
+        { "id": "B", "text": "99.9%" },
+        { "id": "C", "text": "99.8%" },
+        { "id": "D", "text": "99.0%" }
+      ],
+      "correct": ["C"],
+      "explanation": "Composite SLAs multiply: 0.999 × 0.999 = 0.998001 ≈ 99.8%."
+    },
+    {
+      "id": "Q28",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Where would you find Microsoft's official compliance reports (ISO, SOC 2, HIPAA, etc.)?",
+      "options": [
+        { "id": "A", "text": "Azure portal → Help" },
+        { "id": "B", "text": "Service Trust Portal" },
+        { "id": "C", "text": "Azure Advisor" },
+        { "id": "D", "text": "Microsoft Defender for Cloud" }
+      ],
+      "correct": ["B"],
+      "explanation": "Service Trust Portal (servicetrust.microsoft.com) is the hub for compliance documentation."
+    },
+    {
+      "id": "Q29",
+      "domain": "Management & governance",
+      "type": "single",
+      "stem": "Which service informs you about Microsoft-side outages affecting your resources?",
+      "options": [
+        { "id": "A", "text": "Azure Monitor Metrics" },
+        { "id": "B", "text": "Azure Service Health" },
+        { "id": "C", "text": "Azure Advisor" },
+        { "id": "D", "text": "Azure Bastion" }
+      ],
+      "correct": ["B"],
+      "explanation": "Service Health = personalized view of Azure platform incidents affecting your subscriptions."
+    },
+    {
+      "id": "Q30",
+      "domain": "Management & governance",
+      "type": "truefalse",
+      "stem": "Tags on a resource group are automatically inherited by all resources inside it.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["False"],
+      "explanation": "By default no — you must explicitly apply tags to each resource, or use an Azure Policy with `modify` / `append` effect to auto-tag."
+    }
+  ]
+}

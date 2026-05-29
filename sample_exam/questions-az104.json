@@ -1,0 +1,601 @@
+{
+  "title": "AZ-104 — Azure Administrator Practice Exam",
+  "passingScore": 70,
+  "questions": [
+    { "id": "Q1", "domain": "Identity", "type": "single",
+      "stem": "Which Entra ID object represents an application's identity for accessing Azure resources?",
+      "options": [
+        { "id": "A", "text": "User" },
+        { "id": "B", "text": "Group" },
+        { "id": "C", "text": "Service Principal" },
+        { "id": "D", "text": "Tenant" }
+      ],
+      "correct": ["C"],
+      "explanation": "Service Principals are app identities. Users are humans, Groups are collections, Tenant is the directory itself."
+    },
+    { "id": "Q2", "domain": "Identity", "type": "multi",
+      "stem": "Which are advantages of a Managed Identity over a Service Principal with secret? (Choose two.)",
+      "options": [
+        { "id": "A", "text": "No client secret to rotate or leak" },
+        { "id": "B", "text": "Faster authentication" },
+        { "id": "C", "text": "Lifecycle tied to the resource (system-assigned)" },
+        { "id": "D", "text": "Works with non-Azure clouds" }
+      ],
+      "correct": ["A", "C"],
+      "explanation": "MIs eliminate secret management; system-assigned MIs are automatically deleted when their resource is deleted."
+    },
+    { "id": "Q3", "domain": "RBAC", "type": "single",
+      "stem": "Which built-in role grants full control of resources INCLUDING the ability to grant access to others?",
+      "options": [
+        { "id": "A", "text": "Reader" },
+        { "id": "B", "text": "Contributor" },
+        { "id": "C", "text": "Owner" },
+        { "id": "D", "text": "User Access Administrator" }
+      ],
+      "correct": ["C"],
+      "explanation": "Owner = Contributor + ability to assign roles. Contributor alone cannot grant access."
+    },
+    { "id": "Q4", "domain": "RBAC", "type": "single",
+      "stem": "RBAC scopes are evaluated additively. If you grant Owner at the subscription and Reader at one RG, what is the effective access at that RG?",
+      "options": [
+        { "id": "A", "text": "Reader (most restrictive wins)" },
+        { "id": "B", "text": "Owner (broader scope wins / additive)" },
+        { "id": "C", "text": "Neither" },
+        { "id": "D", "text": "Contributor" }
+      ],
+      "correct": ["B"],
+      "explanation": "RBAC is additive — permissions accumulate. The Owner grant at the subscription gives Owner everywhere; narrower assignments cannot subtract."
+    },
+    { "id": "Q5", "domain": "Policy", "type": "single",
+      "stem": "You need to require an `owner` tag on every newly created resource. What feature enforces this?",
+      "options": [
+        { "id": "A", "text": "RBAC role assignment" },
+        { "id": "B", "text": "Resource lock" },
+        { "id": "C", "text": "Azure Policy" },
+        { "id": "D", "text": "Microsoft Defender for Cloud" }
+      ],
+      "correct": ["C"],
+      "explanation": "Azure Policy with a Deny effect on missing tags. RBAC controls who; Policy controls what can exist."
+    },
+    { "id": "Q6", "domain": "Policy", "type": "single",
+      "stem": "Which Azure Policy effect logs non-compliance without blocking creation?",
+      "options": [
+        { "id": "A", "text": "Deny" },
+        { "id": "B", "text": "Audit" },
+        { "id": "C", "text": "Append" },
+        { "id": "D", "text": "Modify" }
+      ],
+      "correct": ["B"],
+      "explanation": "Audit records non-compliant resources but doesn't block. Deny blocks."
+    },
+    { "id": "Q7", "domain": "Governance", "type": "multi",
+      "stem": "Which are valid management hierarchy levels? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Tenant" },
+        { "id": "B", "text": "Management Group" },
+        { "id": "C", "text": "Subscription" },
+        { "id": "D", "text": "Department" }
+      ],
+      "correct": ["A", "B", "C"],
+      "explanation": "Tenant → Management Group → Subscription → Resource Group → Resource. Department is not an Azure concept."
+    },
+    { "id": "Q8", "domain": "Governance", "type": "single",
+      "stem": "Which lock prevents resource deletion but allows updates?",
+      "options": [
+        { "id": "A", "text": "ReadOnly" },
+        { "id": "B", "text": "CanNotDelete" },
+        { "id": "C", "text": "WriteOnly" },
+        { "id": "D", "text": "DeleteOnly" }
+      ],
+      "correct": ["B"],
+      "explanation": "CanNotDelete allows reads and updates; only blocks delete. ReadOnly blocks updates too."
+    },
+    { "id": "Q9", "domain": "Subscriptions", "type": "single",
+      "stem": "A subscription is best described as:",
+      "options": [
+        { "id": "A", "text": "A billing boundary that contains resource groups" },
+        { "id": "B", "text": "A network boundary across regions" },
+        { "id": "C", "text": "A user account" },
+        { "id": "D", "text": "An Entra ID tenant" }
+      ],
+      "correct": ["A"],
+      "explanation": "Subscription = billing + quota + permission boundary. One subscription = one bill."
+    },
+    { "id": "Q10", "domain": "Identity", "type": "single",
+      "stem": "PIM (Privileged Identity Management) is used to:",
+      "options": [
+        { "id": "A", "text": "Encrypt secrets in Key Vault" },
+        { "id": "B", "text": "Provide just-in-time elevation to admin roles" },
+        { "id": "C", "text": "Manage network identities for VMs" },
+        { "id": "D", "text": "Federate identities across clouds" }
+      ],
+      "correct": ["B"],
+      "explanation": "PIM enables JIT activation of role assignments — users are eligible and activate temporarily, reducing standing admin access."
+    },
+    { "id": "Q11", "domain": "RBAC", "type": "truefalse",
+      "stem": "Custom RBAC role definitions can be assigned at the subscription or resource-group scope, but their `assignableScopes` must include that scope.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["True"],
+      "explanation": "assignableScopes lists where the role can be assigned. The actual assignment must be at a scope in (or under) that list."
+    },
+    { "id": "Q12", "domain": "RBAC", "type": "single",
+      "stem": "Which CLI command lists role assignments for the currently signed-in user?",
+      "options": [
+        { "id": "A", "text": "az role definition list" },
+        { "id": "B", "text": "az role assignment list --assignee $(az ad signed-in-user show --query id -o tsv)" },
+        { "id": "C", "text": "az ad user list" },
+        { "id": "D", "text": "az policy assignment list" }
+      ],
+      "correct": ["B"],
+      "explanation": "role assignment list --assignee <objectId> returns assignments. role definition list returns templates, not assignments."
+    },
+    { "id": "Q13", "domain": "Storage", "type": "single",
+      "stem": "Which storage redundancy option survives an entire region failure?",
+      "options": [
+        { "id": "A", "text": "LRS" },
+        { "id": "B", "text": "ZRS" },
+        { "id": "C", "text": "GRS" },
+        { "id": "D", "text": "None of the above" }
+      ],
+      "correct": ["C"],
+      "explanation": "GRS replicates to a paired region. LRS = single DC, ZRS = across zones in one region."
+    },
+    { "id": "Q14", "domain": "Storage", "type": "multi",
+      "stem": "Which blob access tiers exist? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Hot" },
+        { "id": "B", "text": "Cool" },
+        { "id": "C", "text": "Cold" },
+        { "id": "D", "text": "Frozen" }
+      ],
+      "correct": ["A", "B", "C"],
+      "explanation": "The newer Cold tier sits between Cool and Archive. Archive is also valid. Frozen is not an Azure tier."
+    },
+    { "id": "Q15", "domain": "Storage", "type": "single",
+      "stem": "For lowest storage cost (highest read cost), choose:",
+      "options": [
+        { "id": "A", "text": "Hot" },
+        { "id": "B", "text": "Cool" },
+        { "id": "C", "text": "Cold" },
+        { "id": "D", "text": "Archive" }
+      ],
+      "correct": ["D"],
+      "explanation": "Archive is cheapest to store but most expensive (and slowest, hours-of-rehydration) to read."
+    },
+    { "id": "Q16", "domain": "Storage", "type": "single",
+      "stem": "Which authentication method is recommended for client apps accessing blob data?",
+      "options": [
+        { "id": "A", "text": "Account access keys" },
+        { "id": "B", "text": "SAS tokens with short expiry" },
+        { "id": "C", "text": "Entra ID + RBAC (e.g., Storage Blob Data Reader)" },
+        { "id": "D", "text": "Anonymous public access" }
+      ],
+      "correct": ["C"],
+      "explanation": "Entra ID + RBAC is the most secure (auditable, rotatable, no shared secret)."
+    },
+    { "id": "Q17", "domain": "Storage", "type": "single",
+      "stem": "You want a storage account reachable only from one specific VNet, with no public access. Use:",
+      "options": [
+        { "id": "A", "text": "Service endpoint" },
+        { "id": "B", "text": "Private endpoint" },
+        { "id": "C", "text": "SAS URL" },
+        { "id": "D", "text": "Storage firewall IP allowlist" }
+      ],
+      "correct": ["B"],
+      "explanation": "Private endpoint gives the storage account a private IP inside your VNet, with public access disabled."
+    },
+    { "id": "Q18", "domain": "Storage", "type": "single",
+      "stem": "To enable point-in-time restore for blobs, you must first enable:",
+      "options": [
+        { "id": "A", "text": "Soft delete + versioning" },
+        { "id": "B", "text": "GRS replication" },
+        { "id": "C", "text": "Premium tier" },
+        { "id": "D", "text": "Network ACL" }
+      ],
+      "correct": ["A"],
+      "explanation": "Point-in-time restore requires blob soft delete + versioning + change feed."
+    },
+    { "id": "Q19", "domain": "Storage", "type": "single",
+      "stem": "Which service mounts as a network drive (SMB/NFS)?",
+      "options": [
+        { "id": "A", "text": "Azure Blob" },
+        { "id": "B", "text": "Azure Files" },
+        { "id": "C", "text": "Azure Disks" },
+        { "id": "D", "text": "Azure Queue" }
+      ],
+      "correct": ["B"],
+      "explanation": "Azure Files = managed file shares mountable over SMB or NFS."
+    },
+    { "id": "Q20", "domain": "Storage", "type": "truefalse",
+      "stem": "A storage account name must be globally unique across all Azure.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["True"],
+      "explanation": "Storage account names are used as a subdomain — globally unique, lowercase, 3-24 alphanumeric."
+    },
+    { "id": "Q21", "domain": "Storage", "type": "single",
+      "stem": "You need a write-once-read-many (WORM) policy for compliance. Which feature?",
+      "options": [
+        { "id": "A", "text": "Soft delete" },
+        { "id": "B", "text": "Versioning" },
+        { "id": "C", "text": "Immutable storage (legal hold or time-based)" },
+        { "id": "D", "text": "Lifecycle policy" }
+      ],
+      "correct": ["C"],
+      "explanation": "Immutable storage policies prevent modification/deletion for a retention period or until a legal hold is removed."
+    },
+    { "id": "Q22", "domain": "Storage", "type": "single",
+      "stem": "Which command enables HTTPS-only on a storage account via Azure CLI?",
+      "options": [
+        { "id": "A", "text": "az storage account update -n <name> --https-only true" },
+        { "id": "B", "text": "az storage account update -n <name> --https-traffic-only true" },
+        { "id": "C", "text": "az storage account update -n <name> --allow-https true" },
+        { "id": "D", "text": "az storage account update -n <name> --enable-https true" }
+      ],
+      "correct": ["A"],
+      "explanation": "--https-only true (or --https-traffic-only on older CLI) enforces HTTPS."
+    },
+    { "id": "Q23", "domain": "Compute", "type": "single",
+      "stem": "Which VM family is most appropriate for a memory-intensive in-memory database?",
+      "options": [
+        { "id": "A", "text": "B-series (burstable)" },
+        { "id": "B", "text": "D-series (general purpose)" },
+        { "id": "C", "text": "E-series (memory optimized)" },
+        { "id": "D", "text": "F-series (compute optimized)" }
+      ],
+      "correct": ["C"],
+      "explanation": "E-series VMs have a higher memory-to-vCPU ratio. M-series is the extreme."
+    },
+    { "id": "Q24", "domain": "Compute", "type": "single",
+      "stem": "To resize a VM with persistent state, you typically need to:",
+      "options": [
+        { "id": "A", "text": "Re-create the VM from scratch" },
+        { "id": "B", "text": "Deallocate, resize, start" },
+        { "id": "C", "text": "Just resize while running" },
+        { "id": "D", "text": "Snapshot, restore, swap" }
+      ],
+      "correct": ["B"],
+      "explanation": "Some size changes require deallocate first. After deallocation, resize and restart. Disks persist."
+    },
+    { "id": "Q25", "domain": "Compute", "type": "single",
+      "stem": "Which provides the highest SLA for a single-VM workload?",
+      "options": [
+        { "id": "A", "text": "Availability Set with 3 fault domains" },
+        { "id": "B", "text": "Single VM with Premium SSD" },
+        { "id": "C", "text": "Availability Zone deployment (zonal VM)" },
+        { "id": "D", "text": "Spot VM" }
+      ],
+      "correct": ["C"],
+      "explanation": "Zone-redundant deployment can give up to 99.99% SLA. Availability Set is 99.95%, single Premium VM is 99.9%, Spot has no SLA."
+    },
+    { "id": "Q26", "domain": "Compute", "type": "multi",
+      "stem": "Which are valid VMSS orchestration modes? (Choose two.)",
+      "options": [
+        { "id": "A", "text": "Uniform" },
+        { "id": "B", "text": "Flexible" },
+        { "id": "C", "text": "Distributed" },
+        { "id": "D", "text": "Federated" }
+      ],
+      "correct": ["A", "B"],
+      "explanation": "Uniform = identical VMs at very high scale. Flexible = mixed, default for new VMSS."
+    },
+    { "id": "Q27", "domain": "Compute", "type": "single",
+      "stem": "To autoscale a VMSS on CPU you use:",
+      "options": [
+        { "id": "A", "text": "Azure Monitor autoscale rules" },
+        { "id": "B", "text": "Azure Policy" },
+        { "id": "C", "text": "Application Insights" },
+        { "id": "D", "text": "Resource Graph" }
+      ],
+      "correct": ["A"],
+      "explanation": "Autoscale rules live under Azure Monitor and define add/remove conditions based on metrics like CPU."
+    },
+    { "id": "Q28", "domain": "Compute", "type": "single",
+      "stem": "App Service deployment slots are most analogous to:",
+      "options": [
+        { "id": "A", "text": "Multiple subscriptions" },
+        { "id": "B", "text": "Blue/green deployment with metadata swap" },
+        { "id": "C", "text": "AKS namespaces" },
+        { "id": "D", "text": "Reserved instances" }
+      ],
+      "correct": ["B"],
+      "explanation": "Slots are a built-in blue/green pattern. Swap is near-instant because it's a metadata change."
+    },
+    { "id": "Q29", "domain": "Compute", "type": "single",
+      "stem": "Which compute service runs containers with HTTP-driven scale-to-zero, without managing Kubernetes?",
+      "options": [
+        { "id": "A", "text": "AKS" },
+        { "id": "B", "text": "Azure Container Instances" },
+        { "id": "C", "text": "Azure Container Apps" },
+        { "id": "D", "text": "App Service" }
+      ],
+      "correct": ["C"],
+      "explanation": "Container Apps gives KEDA-based scale-to-zero, ingress, and revisions without exposing Kubernetes."
+    },
+    { "id": "Q30", "domain": "AKS", "type": "single",
+      "stem": "Which authentication is recommended for an AKS pod calling Azure SQL?",
+      "options": [
+        { "id": "A", "text": "Connection string with password in code" },
+        { "id": "B", "text": "Stored secret in Kubernetes Secret object" },
+        { "id": "C", "text": "Workload Identity (federated, no secret)" },
+        { "id": "D", "text": "SAS token" }
+      ],
+      "correct": ["C"],
+      "explanation": "Workload Identity gives the pod an Entra ID identity via federated credentials — no secret stored."
+    },
+    { "id": "Q31", "domain": "AKS", "type": "single",
+      "stem": "To attach an existing ACR to an AKS cluster for pull access, run:",
+      "options": [
+        { "id": "A", "text": "kubectl create secret docker-registry" },
+        { "id": "B", "text": "az aks update -n <cluster> -g <rg> --attach-acr <acr-name>" },
+        { "id": "C", "text": "az role assignment create --role AcrPull" },
+        { "id": "D", "text": "helm install acr-pull" }
+      ],
+      "correct": ["B"],
+      "explanation": "--attach-acr performs the role assignment automatically and AKS will pull with its kubelet identity."
+    },
+    { "id": "Q32", "domain": "AKS", "type": "single",
+      "stem": "Which AKS networking mode assigns pod IPs from an overlay to save VNet IP space?",
+      "options": [
+        { "id": "A", "text": "Kubenet" },
+        { "id": "B", "text": "Azure CNI" },
+        { "id": "C", "text": "Azure CNI Overlay" },
+        { "id": "D", "text": "Calico" }
+      ],
+      "correct": ["C"],
+      "explanation": "Azure CNI Overlay gives nodes VNet IPs but pods get overlay IPs — saves VNet address space."
+    },
+    { "id": "Q33", "domain": "AKS", "type": "multi",
+      "stem": "Which scale Kubernetes Pods, not nodes? (Choose two.)",
+      "options": [
+        { "id": "A", "text": "Cluster Autoscaler" },
+        { "id": "B", "text": "HPA (Horizontal Pod Autoscaler)" },
+        { "id": "C", "text": "KEDA" },
+        { "id": "D", "text": "Karpenter" }
+      ],
+      "correct": ["B", "C"],
+      "explanation": "HPA and KEDA scale pods. Cluster Autoscaler and Karpenter scale nodes."
+    },
+    { "id": "Q34", "domain": "Compute", "type": "truefalse",
+      "stem": "An Availability Set can be added to an existing running VM.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["False"],
+      "explanation": "Availability Set membership is set at VM creation and cannot be added or changed afterward without recreating the VM."
+    },
+    { "id": "Q35", "domain": "Compute", "type": "single",
+      "stem": "The cheapest way to host a static HTML site on Azure is:",
+      "options": [
+        { "id": "A", "text": "VM with nginx" },
+        { "id": "B", "text": "App Service Free tier" },
+        { "id": "C", "text": "Blob Storage static website + (optional) Front Door / CDN" },
+        { "id": "D", "text": "AKS" }
+      ],
+      "correct": ["C"],
+      "explanation": "Blob's static website hosting is essentially free (pay per GB + egress). Static Web Apps is also a great choice."
+    },
+    { "id": "Q36", "domain": "Compute", "type": "single",
+      "stem": "App Service Plan SKU change from B1 to S1 is required to use:",
+      "options": [
+        { "id": "A", "text": "Custom domains" },
+        { "id": "B", "text": "Deployment slots" },
+        { "id": "C", "text": "SSL certificates" },
+        { "id": "D", "text": "HTTPS-only" }
+      ],
+      "correct": ["B"],
+      "explanation": "Deployment slots require Standard tier or higher. Custom domains and SSL are available from Basic."
+    },
+    { "id": "Q37", "domain": "Networking", "type": "single",
+      "stem": "Two VNets in the same region need direct private connectivity. The simplest approach is:",
+      "options": [
+        { "id": "A", "text": "VPN gateway" },
+        { "id": "B", "text": "ExpressRoute" },
+        { "id": "C", "text": "VNet peering" },
+        { "id": "D", "text": "Service endpoint" }
+      ],
+      "correct": ["C"],
+      "explanation": "Same-region peering is cheap, fast, and direct. VPN/ExpressRoute are for hybrid (cloud ↔ on-prem)."
+    },
+    { "id": "Q38", "domain": "Networking", "type": "single",
+      "stem": "By default, traffic from spoke A to spoke B in a hub-and-spoke topology:",
+      "options": [
+        { "id": "A", "text": "Routes through the hub automatically" },
+        { "id": "B", "text": "Is blocked because peering is not transitive" },
+        { "id": "C", "text": "Goes over the public internet" },
+        { "id": "D", "text": "Uses DNS-based routing" }
+      ],
+      "correct": ["B"],
+      "explanation": "Peering is non-transitive. To enable spoke-to-spoke through hub, configure UDRs pointing at an NVA/Azure Firewall."
+    },
+    { "id": "Q39", "domain": "Networking", "type": "single",
+      "stem": "Azure reserves how many IPs per subnet?",
+      "options": [
+        { "id": "A", "text": "0" },
+        { "id": "B", "text": "2" },
+        { "id": "C", "text": "5" },
+        { "id": "D", "text": "10" }
+      ],
+      "correct": ["C"],
+      "explanation": "Azure reserves the first 4 and last 1 IP of every subnet. A /24 gives 251 usable."
+    },
+    { "id": "Q40", "domain": "Networking", "type": "multi",
+      "stem": "Which Bastion subnet requirements are correct? (Choose two.)",
+      "options": [
+        { "id": "A", "text": "Must be named AzureBastionSubnet" },
+        { "id": "B", "text": "Must be /26 or larger" },
+        { "id": "C", "text": "Must be in a separate VNet" },
+        { "id": "D", "text": "Must have a public IP attached to every host" }
+      ],
+      "correct": ["A", "B"],
+      "explanation": "Exact name and minimum size are required. Bastion lives in the same VNet as the VMs you access."
+    },
+    { "id": "Q41", "domain": "Networking", "type": "single",
+      "stem": "Which Azure resource provides Layer 7 load balancing with WAF inside a region?",
+      "options": [
+        { "id": "A", "text": "Azure Load Balancer" },
+        { "id": "B", "text": "Application Gateway (WAF SKU)" },
+        { "id": "C", "text": "Front Door" },
+        { "id": "D", "text": "Traffic Manager" }
+      ],
+      "correct": ["B"],
+      "explanation": "App Gateway is regional L7 with WAF. Load Balancer is L4. Front Door is global L7."
+    },
+    { "id": "Q42", "domain": "Networking", "type": "single",
+      "stem": "For global anycast load balancing with CDN and WAF in front of multiple regions, use:",
+      "options": [
+        { "id": "A", "text": "Application Gateway" },
+        { "id": "B", "text": "Azure Front Door" },
+        { "id": "C", "text": "Internal Load Balancer" },
+        { "id": "D", "text": "Traffic Manager" }
+      ],
+      "correct": ["B"],
+      "explanation": "Front Door = global L7 with CDN + WAF. Traffic Manager just returns DNS records."
+    },
+    { "id": "Q43", "domain": "Networking", "type": "truefalse",
+      "stem": "Network Security Group rules with lower priority numbers are evaluated first.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["True"],
+      "explanation": "Lower number = higher priority, evaluated first. Priorities run 100-4096."
+    },
+    { "id": "Q44", "domain": "Networking", "type": "single",
+      "stem": "Which Azure service tag refers to all Microsoft-managed Azure IP ranges?",
+      "options": [
+        { "id": "A", "text": "Internet" },
+        { "id": "B", "text": "VirtualNetwork" },
+        { "id": "C", "text": "AzureCloud" },
+        { "id": "D", "text": "Microsoft.AzureRanges" }
+      ],
+      "correct": ["C"],
+      "explanation": "AzureCloud covers all Azure ranges. VirtualNetwork is your VNet range. Internet is everything else."
+    },
+    { "id": "Q45", "domain": "Networking", "type": "single",
+      "stem": "Application Security Groups (ASGs) are used to:",
+      "options": [
+        { "id": "A", "text": "Group NICs so you can write NSG rules referencing the group instead of IPs" },
+        { "id": "B", "text": "Apply Azure Policy to a group of apps" },
+        { "id": "C", "text": "Group resources for RBAC" },
+        { "id": "D", "text": "Scale apps automatically" }
+      ],
+      "correct": ["A"],
+      "explanation": "ASGs let NSG rules reference logical groupings (App-Web, App-DB) so you don't manage IP lists as the environment scales."
+    },
+    { "id": "Q46", "domain": "Networking", "type": "single",
+      "stem": "To give a VM internet access without a public IP, you can use:",
+      "options": [
+        { "id": "A", "text": "NAT Gateway" },
+        { "id": "B", "text": "Azure Firewall with SNAT" },
+        { "id": "C", "text": "Default outbound (will be retired)" },
+        { "id": "D", "text": "All of the above" }
+      ],
+      "correct": ["D"],
+      "explanation": "All three work. NAT Gateway is the modern recommended choice. Default outbound access is being retired — plan for NAT Gateway."
+    },
+    { "id": "Q47", "domain": "Networking", "type": "single",
+      "stem": "An Azure private DNS zone is best used for:",
+      "options": [
+        { "id": "A", "text": "Public DNS records" },
+        { "id": "B", "text": "Internal name resolution within and across linked VNets" },
+        { "id": "C", "text": "DDoS mitigation" },
+        { "id": "D", "text": "CDN routing" }
+      ],
+      "correct": ["B"],
+      "explanation": "Private DNS zones resolve names only within VNets linked to them. Often paired with private endpoints."
+    },
+    { "id": "Q48", "domain": "Monitor", "type": "single",
+      "stem": "Which Azure Monitor data type is most appropriate for CPU > 80% for 5 min alerts?",
+      "options": [
+        { "id": "A", "text": "Metric" },
+        { "id": "B", "text": "Log" },
+        { "id": "C", "text": "Trace" },
+        { "id": "D", "text": "Custom event" }
+      ],
+      "correct": ["A"],
+      "explanation": "Metrics are numeric time-series, low-latency, perfect for threshold alerts."
+    },
+    { "id": "Q49", "domain": "Monitor", "type": "single",
+      "stem": "Logs in Log Analytics are queried with:",
+      "options": [
+        { "id": "A", "text": "SQL" },
+        { "id": "B", "text": "KQL (Kusto Query Language)" },
+        { "id": "C", "text": "T-SQL" },
+        { "id": "D", "text": "PromQL" }
+      ],
+      "correct": ["B"],
+      "explanation": "KQL is the query language for Log Analytics, App Insights, and many other Azure services."
+    },
+    { "id": "Q50", "domain": "Monitor", "type": "single",
+      "stem": "To send a VM's logs to Log Analytics, you must enable:",
+      "options": [
+        { "id": "A", "text": "Backup" },
+        { "id": "B", "text": "Diagnostic settings + Azure Monitor Agent" },
+        { "id": "C", "text": "Defender for Cloud" },
+        { "id": "D", "text": "ASR replication" }
+      ],
+      "correct": ["B"],
+      "explanation": "Install AMA, create a Data Collection Rule, ensure diagnostic settings are configured."
+    },
+    { "id": "Q51", "domain": "Monitor", "type": "multi",
+      "stem": "Which destinations can a diagnostic setting send to? (Choose three.)",
+      "options": [
+        { "id": "A", "text": "Log Analytics workspace" },
+        { "id": "B", "text": "Event Hub" },
+        { "id": "C", "text": "Storage account" },
+        { "id": "D", "text": "Resource Group" }
+      ],
+      "correct": ["A", "B", "C"],
+      "explanation": "Diagnostic settings export to LA, Event Hub (for SIEM forwarding), and Storage (for archival)."
+    },
+    { "id": "Q52", "domain": "Backup", "type": "single",
+      "stem": "Azure Backup vault for VMs is called:",
+      "options": [
+        { "id": "A", "text": "Backup Vault" },
+        { "id": "B", "text": "Storage Account" },
+        { "id": "C", "text": "Recovery Services Vault" },
+        { "id": "D", "text": "Key Vault" }
+      ],
+      "correct": ["C"],
+      "explanation": "Recovery Services Vault holds VM, SQL-in-VM, Files backups. Backup Vault is the newer service for Blob/Postgres/Disks."
+    },
+    { "id": "Q53", "domain": "Backup", "type": "single",
+      "stem": "The fundamental difference between Azure Backup and Azure Site Recovery is:",
+      "options": [
+        { "id": "A", "text": "ASR is for OS patching; Backup is for data" },
+        { "id": "B", "text": "Backup creates periodic recovery points; ASR continuously replicates for failover" },
+        { "id": "C", "text": "They are the same product with different names" },
+        { "id": "D", "text": "ASR is only for AWS workloads" }
+      ],
+      "correct": ["B"],
+      "explanation": "Backup = scheduled, low-cost, hours-RPO. ASR = continuous, higher-cost, minutes-RPO."
+    },
+    { "id": "Q54", "domain": "Backup", "type": "truefalse",
+      "stem": "Deleting a Recovery Services Vault with active protected items will succeed silently.",
+      "options": [
+        { "id": "True", "text": "True" },
+        { "id": "False", "text": "False" }
+      ],
+      "correct": ["False"],
+      "explanation": "Azure blocks vault deletion if protected items exist (data-safety design)."
+    },
+    { "id": "Q55", "domain": "IaC", "type": "single",
+      "stem": "To deploy resources declaratively in Azure with the friendliest syntax built by Microsoft, use:",
+      "options": [
+        { "id": "A", "text": "ARM templates (JSON)" },
+        { "id": "B", "text": "Bicep" },
+        { "id": "C", "text": "PowerShell scripts" },
+        { "id": "D", "text": "Azure CLI scripts" }
+      ],
+      "correct": ["B"],
+      "explanation": "Bicep is the modern Microsoft DSL that compiles to ARM JSON. Same model, much friendlier syntax."
+    }
+  ]
+}
